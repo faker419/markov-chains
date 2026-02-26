@@ -1,0 +1,521 @@
+---
+config:
+  layout: elk
+---
+flowchart LR
+ subgraph Preform_Injection["Preform Injection"]
+        P13[/"13.5g Preform"/]
+        M13[["13.5g Mould"]]
+        IM10{{"IM10"}}
+        P18[/"18g Preform Component"/]
+        M18[["18g Mould"]]
+        P20[/"20g Preform"/]
+        M20[["20g Mould"]]
+        P25[/"25g Preform"/]
+        M25[["25g Mould"]]
+        P37[/"37g Preform"/]
+        M37[["37g Mould"]]
+        IM1{{"IM1"}}
+        P47[/"47g Long Preform"/]
+        M47[["47g Mould"]]
+        P48[/"48g Preform Preform"/]
+        M48[["48g Mould"]]
+        P60[/"60g Preform"/]
+        M60[["60g Mould"]]
+        P67[/"67.5g Preform"/]
+        M67[["67.5g Mould"]]
+  end
+ subgraph SBM_Stage["Stretch Blow Moulding"]
+        SBM1{{"SM1"}}
+        SBM2{{"SM2"}}
+        SBM3{{"SM3"}}
+        SBM5{{"SM5"}}
+        SBM4{{"SM4"}}
+        SBM6{{"SM6"}}
+        SP1(["55ml MP Bottle from 13.5g"])
+        SM1[["Miss Paris 55"]]
+        SP2(["80ml Blue Solo from 13.5g"])
+        SM2[["Blue Solo 80"]]
+        SP3(["100ml Sanitizer from 13.5g"])
+        SM3[["100ml Sanitizer"]] 
+        SP4(["110ml MP Bottle from 20g"])
+        SM4[["Miss Paris 110"]]
+        SP5(["125ml Septol PET from 20g"])
+        SM5[["Septol 125"]]
+        SP6(["250ml Septol PET from 25g"])
+        SM6[["Septol 250"]]
+        SP7(["160ml MP Round from 25g"])
+        SM7[["Miss Paris 160"]]
+        SP8(["500ml White R/F from 37g"])
+        SM8[["Room Fresh 500"]]
+        SP9(["500ml Hand Wash from 37g"])
+        SM9[["Hand Wash 500"]]
+        SP10(["450ml Mr Kleen from 37g"])
+        SM10[["Mr.Kleen 450"]]
+        SP11(["500ml Septol PET from 47g"])
+        SM11[["Septol 500"]]
+        SP12(["500ml Miss Paris PET from 47g"])
+        SM12[["Miss Paris 500"]]
+        SP13(["750ml PET Room Fresh from 60g"])
+        SM13[["Room Fresh 750"]]
+        SP14(["1000ml PET Miss Paris from 67.5g"])
+        SM14[["Unknown"]]
+        SP15(["250ml TP Biotol from 25g"])
+        SM16[["Biotol 250ml"]]
+        SM15[["Biotol 500ml"]]
+        SP16(["250ml TP R/F from 25g"])
+        SM17[["Hand Wash  250ml"]]
+        SM18[["Kicckoff  500ml"]]
+        SM19[["Kickoff  250ml"]]
+        SM20[["Miss Paris 4 corner 750ml"]]
+        SM21[["Miss Paris Round bottle 500ml"]]
+        SM22[["Miss Paris Round bottle 750ml"]]
+        SM23[["Rambo 500ml"]]
+        SM24[["Room Fresh 480v"]]
+        SM25[["Bottle Mould 2 Nosml"]]
+  end
+ subgraph EBM_Stage["Extrusion Blow Moulding"]
+        EP1(["125ml White HDPE Rambo"])
+        EBM1[["125ML Rambo Powder"]]
+        BM1{{"BM1"}}
+        BM2{{"BM2"}}
+        BM3{{"BM3"}}
+        BM4{{"BM4"}}
+        BM5{{"BM5"}}
+        BM6{{"BM6"}}
+        BM7{{"BM7"}}
+        BM8{{"BM8"}}
+        BM11{{"BM11"}}
+        BM14{{"BM14"}}
+        EP3(["125ml White PP ROPP"])
+        EBM3[["Z-Germ ROPP"]]
+        EP9(["500g White HDPE Voom"])
+        EBM9[["Voom Blow"]]
+        BM9{{"BM9"}}
+        EP10(["750ml White PVC RF"])
+        EBM10[["Room Fresh Blow"]]
+        BM10{{"BM10"}}
+        EP11(["125ml White PP 3CM"])
+        EBM11[["Z-Germ 3cm"]]
+        EP15(["Septol 1L PVC TR"])
+        EBM15[["Septol 1L"]]
+        BM12{{"BM12"}}
+        EP12(["Septol 2L PVC TR"])
+        EBM12[["Septol 2L"]]
+        EP13(["DODP NECK 2 BOTTLE"])
+        EBM13[["DODP NECK 2 BOTTLE mould"]]
+        EP13a(["1LT White Jerry Can"])
+        EBM13a[["Jerry Can 1LT"]]
+        BM13{{"BM13"}}
+        EP13b(["4LT White Jerry Can"])
+        EBM13b[["Jerry Can 4LT"]]
+        EP13c(["4LT Rambo Red Jerry Can"])
+        EP14(["125ml Yellow HDPE Supa Oil"])
+        EBM14[["130ML Supa Oil"]]
+        EP16(["55ml PET TR Miss Paris"])
+        EBM16[["55ml Miss Paris"]]
+        EBM17[["125 HD POWDER BOTTLE mould"]]
+        EBM12b[["Septol Blue 50ml"]]
+        EP17(["125 HD POWDER BOTTLE"])
+        BM15{{"Unknown"}}
+        EBM12c[["Septol Blue 125ml"]]
+        EBM12d[["Septol Blue 250ml"]]
+        EBM12e[["Septol Blue 500ml"]]
+        EBM12f[["Miss Paris 110ml"]]
+        EBM12g[["Miss Paris 500ml"]]
+        EBM12h[["Miss Paris 1L"]]
+        EBM12i[["Zappo 500ml"]]
+        EBM12j[["Mr Kleen 500ml"]]
+        EBM12k[["H/ Sanitizer & H/ Wash 500ml"]]
+        EBM12l[["Mr Kleen 1L"]]
+  end
+ subgraph Direct_Injection["Direct Injection"]
+        IM2{{"IM2"}}
+        DPI2(["60g Bodyleen Jars"])
+        DI7[["Jar Container Nat | mould 1/2 | Hot Runner <br> cycle time 23s (100% eff)"]]
+        IM4{{"IM4"}}
+        DPI1(["SCREW CAP/SPOUT 30mm RED 100g RAMBO"])
+        DI1[["Spout Red Cover| mould 1/3 | Hot Runner <br> cycle time 18.5s (94.6% eff)"]]
+        DI28[["Spout Red Cover| mould 2/3 | Hot Runner <br> cycle time 17.5s (100% eff)"]]
+        DI30[["Spout Red Cover| mould 3/3 | Hot Runner <br> cycle time 19s (92.1% eff)"]]
+        IM5{{"IM5"}}
+        IM6{{"IM6"}}
+        DI13[["Over Cap 63mm | mould 1/1 | Cold Runner <br> cycle time 8.6s (25% eff)"]]
+        IM7{{"IM7"}}
+        IM8{{"IM8"}}
+        DPI7(["Stick Fresh Cover"])
+        DI26[["Stick Fresh Cover (54mm) | mould 1/1 | Hot Runner <br> cycle time 20s (100% eff)"]]
+        DPI8(["21mm Plugs"])
+        DI8[["Inner Plug Nat 21mm (Septol) | mould 1/2 | Cold Runner <br> cycle time 15s (100% eff)"]]
+        DI3[["Tamper Proof Cap | mould 1/2 | Cold Runner <br> cycle time 17s  (100% eff)"]]
+        DI2[["Over Cap 52mm | mould 1/2 | Hot Runner <br> cycle time 20s (100% eff)"]]
+        IM9{{"IM9"}}
+        DPI9(["30mm Screw Cover White PP"])
+        DI9[["Screw Cap 3cm"]]
+        DPI10(["53mm Blue Jar Covers"])
+        DI10[["Jar Cover Blue"]]
+        D28[["Tamper Proof Cap | mould 2/2 | Cold Runner <br> cycle time 23.6s  (72% eff)"]]
+        DPI3(["TP Transp. HDPE AE"])
+        IM11{{"IM11"}}
+        D20[["Over Cap 52mm | mould 2/2 | Hot Runner <br> cycle time 20s (100% eff)"]]
+        DI24[["Miss Paris Round bottle cover"]]
+        DPI11c(["45mm Green Cover"])
+        DPI11d(["45mm Black Cover"])
+        DPI11e(["45mm White Cover"])
+        IM12{{"IM12"}}
+        IM13{{"IM13"}}
+        DPI11a(["52ml AE White Cap"])
+        DPI11b(["63ml AE White Cap"])
+        DI12[["M.Paris Black Screw Cover"]]
+        DI14[["Inner Plug Nat. (11mm)"]]
+        DI15[["Inner Plug Nat. (14mm)"]]
+        DI16[["Inner Plug Nat. (33mm)"]]
+        DI17[["Inner Plug Nat.(M. Paris)(21mm)"]]
+        DI18[["Inner Plug Nat. (33mm)"]]
+        DI19[["Jerry can Cover (40mm)"]]
+        DI20[["M.Paris Black Screw Cover (20mm)"]]
+        DI21[["Miss Paris Black Cover (500ml)"]]
+        DI22[["Miss Paris Black Cover (1L)"]]
+        DI23[["Miss Paris cover (21mm)"]]
+        DI25[["Stick Fresh Base (54mm)"]]
+        DI6[["Voom Cover Perforated | mould 1/1 | Cold Runner <br> cycle time 35s (100% eff)"]]
+        DI29[["Voom Cover | mould 1/1 | Cold Runner <br> cycle time 35s (100% eff)"]]
+        DI27[["WJB Black/Red Cover (18mm)"]]
+        DI4[["Septol Cover w/ Ring | mould 1/1 | Cold Runner <br> cycle time 20s (100% eff)"]]
+        DI5[["Septol Cover no Ring | mould 1/1 | Cold Runner <br> cycle time 20s (100% eff)"]]
+        IMUnknown{{"Unknown"}}
+        DPI6b(["Red Voom Perforated"])
+        DPI6a(["Yellow Voom Cap"])
+        DPI4(["White Septol Cover"])
+        DPI5(["28mm White Septol Cover"])
+  end
+    IM10 -.-> M18 & M20 & M25
+    IM10 --> M13
+    M13 --> P13
+    M18 -.-> P18
+    M20 -.-> P20
+    M25 -.-> P25
+    IM1 -.-> M37 & M47 & M48 & M60 & M67
+    IM1 --> M37
+    M37 --> P37
+    M47 -.-> P47
+    M48 -.-> P48
+    M60 -.-> P60
+    M67 -.-> P67
+
+    P13 --> SBM1
+    P20 -.-> SBM1
+    P25 -.-> SBM1
+    P37 -.-> SBM1
+    P47 -.-> SBM1
+    P60 -.-> SBM1
+    P67 -.-> SBM1
+
+
+    P13 -.-> SBM2
+    P20 -.-> SBM2
+    P25 -.-> SBM2
+    P37 -.-> SBM2
+    P47 -.-> SBM2
+    P60 -.-> SBM2
+    P67 -.-> SBM2
+    
+    P13 -.-> SBM3
+    P20 -.-> SBM3
+    P25 -.-> SBM3
+    P37 -.-> SBM3
+    P47 -.-> SBM3
+    P60 -.-> SBM3
+    P67 -.-> SBM3
+
+    P13 -.-> SBM5
+    P20 -.-> SBM5
+    P25 -.-> SBM5
+    P37 --> SBM5
+    P47 -.-> SBM5
+    P60 -.-> SBM5
+    P67 -.-> SBM5
+
+    P13 -.-> SBM4 & SBM6
+    P20 -.-> SBM4 & SBM6
+
+
+    SBM1 -.-> SM3 & SM5 & SM6 & SM7 & SM8 & SM9 & SM10 & SM11 & SM12 & SM13 & SM14 & SM16 & SM15 & SM17 & SM18 & SM19 & SM20 & SM21 & SM22 & SM23 & SM24 & SM25
+    SBM2 -.-> SM2 & SM5 & SM6 & SM7 & SM8 & SM9 & SM10 & SM11 & SM12 & SM13 & SM14 & SM16 & SM15 & SM17 & SM18 & SM19 & SM20 & SM21 & SM22 & SM23 & SM24 & SM25
+    SBM3 -.-> SM2 & SM3 & SM6 & SM7 & SM8 & SM9 & SM10 & SM11 & SM12 & SM13 & SM14 & SM16 & SM15 & SM17 & SM18 & SM19 & SM20 & SM21 & SM22 & SM23 & SM24 & SM25
+    SBM5 -.-> SM2 & SM3 & SM5 & SM7 & SM8 & SM9 & SM10 & SM11 & SM12 & SM13 & SM14 & SM16 & SM15 & SM17 & SM18 & SM19 & SM20 & SM21 & SM22 & SM23 & SM24 & SM25
+    SBM1 --> SM2
+    SBM2 --> SM3
+    SBM3 --> SM5
+    SBM5 --> SM6
+    
+    SBM4 --> SM1 
+    SBM4 -.-> SM4
+    SBM6 -.-> SM1
+    SBM6 --> SM4
+    SM1 --> SP1
+    SM2 --> SP2
+    SM3 --> SP3
+    SM4 --> SP4
+    SM5 --> SP5
+    SM6 --> SP6
+    SM7 --> SP7
+    SM8 --> SP8
+    SM9 --> SP9
+    SM10 --> SP10
+    SM11 --> SP11
+    SM12 --> SP12
+    SM13 --> SP13
+    SM14 --> SP14
+    SM16 --> SP15
+    SM17 --> SP16
+    BM1 --> EBM14
+    EBM1 --> EP1
+    BM2 --> EBM1 & EBM14
+    BM3 --> EBM1 & EBM3
+    BM4 --> EBM1 & EBM16
+    BM5 --> EBM1
+    BM6 --> EBM1
+    BM7 --> EBM1
+    BM8 --> EBM1 & EBM3
+    BM11 --> EBM1 & EBM11 & EBM3
+    BM14 --> EBM1 &  EBM13
+    EBM3 --> EP3
+    EBM13 --> EP13
+    EBM17 --> EP17
+    BM9 --> EBM9
+    EBM9 --> EP9
+    BM10 --> EBM10 & EBM17
+    EBM10 --> EP10
+    EBM11 --> EP11
+    BM12 --> EBM15 & EBM12
+    EBM15 --> EP15
+    EBM12 --> EP12
+    BM13 --> EBM13a & EBM13b
+    EBM13a --> EP13a
+    EBM13b --> EP13b & EP13c
+    EBM14 --> EP14
+    EBM16 --> EP16
+    BM15 --> EBM12b & EBM12c & EBM12d & EBM12e & EBM12f & EBM12g & EBM12h & EBM12i & EBM12j & EBM12k & EBM12l
+    IM2 --> DI7
+    DI7 --> DPI2
+    IM4 --> DI1
+    DI1 --> DPI1
+    IM4 --> DI28 & DI30
+    IM5 --> DI28
+    IM5 --> DI1 & DI30
+    DI28 --> DPI1
+    IM6 --> DI13
+    IM6 -.-> DI1 & DI28 & DI30
+    IM7 --> DI30
+    IM7 -.-> DI1 & DI28
+    DI30 --> DPI1
+    IM8 --> DI26
+    DI26 --> DPI7
+    IM8 -.-> DI8 & DI3 & DI2 & DI7
+    DI8 --> DPI8
+    IM9 -.-> DI9 & DI10 & D28
+    DI9 --> DPI9
+    DI10 --> DPI10
+    IM9 --> DI3
+    DI3 --> DPI3
+    IM11 --> DI2
+    IM11 -.-> D20 & DI24
+    DI24 -.-> DPI11c & DPI11d & DPI11e
+    IM12 --> D20
+    IM12 -.-> DI2
+    IM13 -.-> DI3
+    IM13 --> D28
+    D28 --> DPI3
+    DI2 --> DPI11a
+    D20 --> DPI11a
+    DI13 --> DPI11b
+    IMUnknown -.-> DI12 & DI14 & DI15 & DI16 & DI17 & DI18 & DI19 & DI20 & DI21 & DI22 & DI23 & DI25 & DI27 & DI6 & DI29 & DI4 & DI5
+    DI6 --> DPI6b
+    DI29 --> DPI6a
+    DI4 --> DPI4
+    DI5 --> DPI5
+     IM10:::machine
+     M13:::mould
+     P13:::preform
+     M18:::unused
+     P18:::unused
+     M20:::mould
+     P20:::preform
+     M25:::mould
+     P25:::preform
+     IM1:::machine
+     M37:::mould
+     P37:::preform
+     M47:::mould
+     P47:::preform
+     M48:::unused
+     P48:::unused
+     M60:::mould
+     P60:::preform
+     M67:::mould
+     P67:::preform
+     SBM1:::machine
+     SBM2:::machine
+     SBM3:::machine
+     SBM5:::machine
+     SBM4:::machine
+     SBM6:::machine
+     SM1:::mould
+     SP1:::product
+     SM2:::mould
+     SP2:::product
+     SM3:::mould
+     SP3:::product
+     SM4:::mould
+     SP4:::product
+     SM5:::mould
+     SP5:::product
+     SM6:::mould
+     SP6:::product
+     SM7:::mould
+     SP7:::product
+     SM8:::mould
+     SP8:::product
+     SM9:::mould
+     SP9:::product
+     SM10:::mould
+     SP10:::product
+     SM11:::mould
+     SP11:::product
+     SM12:::mould
+     SP12:::product
+     SM13:::mould
+     SP13:::product
+     SM14:::unused
+     SP14:::product
+     SM16:::mould
+     SP15:::product
+     SM15:::unused
+     SM17:::mould
+     SP16:::product
+     SM18:::unused
+     SM19:::unused
+     SM20:::unused
+     SM21:::unused
+     SM22:::unused
+     SM23:::unused
+     SM24:::unused
+     SM25:::unused
+     BM1:::machine
+     EBM1:::mould
+     EP1:::product
+     BM2:::machine
+     BM3:::machine
+     BM4:::machine
+     BM5:::machine
+     BM6:::machine
+     BM7:::machine
+     BM8:::machine
+     BM11:::machine
+     BM14:::machine
+     EBM3:::mould
+     EP3:::product
+     BM9:::machine
+     EBM9:::mould
+     EP9:::product
+     BM10:::machine
+     EBM10:::mould
+     EP10:::product
+     EBM11:::mould
+     EP11:::product
+     BM12:::machine
+     BM12:::machine
+     EBM15:::mould
+     EP15:::product
+     EBM12:::mould
+     EBM13:::mould
+     EP12:::product
+     EP13:::product
+     BM13:::machine
+     EBM13a:::mould
+     EP13a:::product
+     EBM13b:::mould
+     EP13b:::product
+     EP13c:::product
+     EBM14:::mould
+     EP14:::product
+     EBM16:::mould
+     EBM17:::mould
+     EP16:::product
+     EP17:::product
+     BM15:::unused
+     EBM12b:::unuseda
+     EBM12c:::unused
+     EBM12d:::unused
+     EBM12e:::unused
+     EBM12f:::unused
+     EBM12g:::unused
+     EBM12h:::unused
+     EBM12i:::unused
+     EBM12j:::unused
+     EBM12k:::unused
+     EBM12l:::unused
+     IM2:::machine
+     DI7:::mould
+     DPI2:::product
+     IM4:::machine
+     DI1:::mould
+     DPI1:::product
+     DI28:::mould
+     DI30:::mould
+     IM5:::machine
+     IM6:::machine
+     DI13:::mould
+     IM7:::machine
+     IM8:::machine
+     DI26:::mould
+     DPI7:::product
+     DI8:::mould
+     DPI8:::product
+     DI3:::mould
+     DI2:::mould
+     IM9:::machine
+     DI9:::mould
+     DPI9:::product
+     DI10:::mould
+     DPI10:::product
+     D28:::mould
+     DPI3:::product
+     IM11:::machine
+     D20:::mould
+     DI24:::mould
+     DPI11c:::product
+     DPI11d:::product
+     DPI11e:::product
+     IM12:::machine
+     IM13:::machine
+     DPI11a:::product
+     DPI11b:::product
+     DI12:::unused
+     DI14:::unused
+     DI15:::unused
+     DI16:::unused
+     DI17:::unused
+     DI18:::unused
+     DI19:::unused
+     DI20:::unused
+     DI21:::unused
+     DI22:::unused
+     DI23:::unused
+     DI25:::unused
+     DI6:::mould
+     DI29:::mould
+     DI27:::unused
+     DI4:::mould
+     DI5:::mould
+     IMUnknown:::unused
+     DPI6b:::product
+     DPI6a:::product
+     DPI4:::product
+     DPI5:::product
+    classDef machine fill:#FF914D,stroke:#333,stroke-width:2px,color:#fff
+    classDef mould fill:#5271FF,stroke:#000,stroke-width:1.5px,color:#fff
+    classDef product fill:#00BF63,stroke:#1B5E20,stroke-width:2px,color:#fff
+    classDef preform fill:#FFDE59,stroke:#B8860B,stroke-width:1px,color:#000
+    classDef unused fill:#f5f5f5,stroke:#9e9e9e,stroke-dasharray: 5 5,color:#9e9e9e

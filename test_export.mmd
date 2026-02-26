@@ -1,0 +1,481 @@
+---
+config:
+  layout: elk
+---
+flowchart LR
+ subgraph Preform_Injection["Preform Injection"]
+        IM1{{"IM1"}}
+        IM10{{"IM10"}}
+        IMUnknown{{"Unknown"}}
+        M13[["13.5g Mould | mould 1/1 | cycle time 18.0s | (100% eff)"]]
+        M18[["18g Mould | mould 1/1"]]
+        M20[["20g Mould | mould 1/1"]]
+        M25[["25g Mould | mould 1/1"]]
+        M37[["37g Mould | mould 1/1 | cycle time 18.0s | (100% eff)"]]
+        M47[["47g Mould | mould 1/1"]]
+        M48[["48g Mould | mould 1/1"]]
+        M60[["60g Mould | mould 1/1"]]
+        M67[["67.5g Mould | mould 1/1"]]
+        C13_5g_Preform[/"13.5g Preform"/]
+        C37g_Preform[/"37g Preform"/]
+  end
+    IM1 --> M37
+    M37 --> C37g_Preform
+    IM10 --> M13
+    M13 --> C13_5g_Preform
+    IMUnknown -.-> M60 & M67 & M18 & M20 & M48 & M47 & M25
+    M60 --> C60g_Preform
+    M67 --> C67_5g_Preform_Component
+    M18 --> C18g_Preform_Component
+    M20 --> C20g_Preform
+    M48 --> C48g_Preform_Preform
+    M47 --> C47g_Long_Preform
+    M25 --> C25g_Preform
+ subgraph SBM_Stage["Stretch Blow Moulding"]
+        SBM2{{"SBM2"}}
+        SBM3{{"SBM3"}}
+        SBM4{{"SBM4"}}
+        SBM5{{"SBM5"}}
+        SBM6{{"SBM6"}}
+        SBMUnknown{{"Unknown"}}
+        SM1[["Miss Paris 55 | mould 1/1 | cycle time 18.0s | (100% eff)"]]
+        SM2[["Blue Solo 80 | mould 1/1"]]
+        SM3[["100ml Sanitizer | mould 1/1"]]
+        SM4[["Miss Paris 110 | mould 1/1"]]
+        SM5[["Septol 125 | mould 1/1"]]
+        SM6[["Septol 250 | mould 1/1"]]
+        SM7[["Miss Paris 160 | mould 1/1"]]
+        SM8[["Room Fresh 500 | mould 1/1"]]
+        SM9[["Hand Wash 500 | mould 1/1"]]
+        SM10[["Mr.Kleen 450 | mould 1/1"]]
+        SM11[["Septol 500 | mould 1/1"]]
+        SM12[["Miss Paris 500 | mould 1/1"]]
+        SM13[["Room Fresh 750 | mould 1/1"]]
+        SM16[["Biotol 250ml | mould 1/1"]]
+        SM17[["Hand Wash  250ml | mould 1/1"]]
+        EBM1[["125ML Rambo Powder | mould 1/1 | cycle time 18.0s | (100% eff)"]]
+        EBM3[["Z-Germ ROPP | mould 1/1"]]
+        EBM9[["Voom Blow | mould 1/1 | cycle time 18.0s | (100% eff)"]]
+        EBM10[["Room Fresh Blow | mould 1/1 | cycle time 18.0s | (100% eff)"]]
+        EBM11[["Z-Germ 3cm | mould 1/1"]]
+        EBM15[["Septol 1L | mould 1/1 | cycle time 18.0s | (100% eff)"]]
+        EBM12[["Septol 2L | mould 1/1"]]
+        EBM13a[["Jerry Can 1LT | mould 1/1 | cycle time 18.0s | (100% eff)"]]
+        EBM14[["130ML Supa Oil | mould 1/1"]]
+        EBM16[["55ml Miss Paris | mould 1/1"]]
+        DI7[["Jar Container Nat | mould 1/1 | Hot Runner | cycle time 18.0s | (100% eff)"]]
+        DI1[["Spout Red Cover | mould 1/3 | Hot Runner | cycle time 18.0s | (100% eff)"]]
+        DI28[["Spout Red Cover | mould 2/3 | Hot Runner | cycle time 18.0s | (100% eff)"]]
+        DI30[["Spout Red Cover | mould 3/3 | Hot Runner | cycle time 18.0s | (100% eff)"]]
+        DI13[["Over Cap 63mm | mould 1/1 | Cold Runner | cycle time 18.0s | (100% eff)"]]
+        DI26[["Stick Fresh Cover (54mm) | mould 1/1 | Hot Runner | cycle time 18.0s | (100% eff)"]]
+        DI8[["Inner Plug Nat 21mm (Septol) | mould 1/1 | Cold Runner | cycle time 18.0s | (100% eff)"]]
+        DI3[["Tamper Proof Cap | mould 1/2 | Cold Runner | cycle time 18.0s | (100% eff)"]]
+        DI2[["Over Cap 52mm | mould 1/2 | Hot Runner | cycle time 18.0s | (100% eff)"]]
+        DI9[["Screw Cap 3cm | mould 1/1 | cycle time 18.0s | (100% eff)"]]
+        DI10[["Jar Cover Blue | mould 1/1"]]
+        D28[["Tamper Proof Cap | mould 2/2 | Cold Runner | cycle time 18.0s | (100% eff)"]]
+        D20[["Over Cap 52mm | mould 2/2 | Hot Runner | cycle time 18.0s | (100% eff)"]]
+        DI6[["Voom Cover Perforated | mould 1/1 | Cold Runner"]]
+        DI29[["Voom Cover | mould 1/1 | Cold Runner"]]
+        DI4[["Septol Cover w/ Ring | mould 1/1 | Cold Runner"]]
+        DI5[["Septol Cover no Ring | mould 1/1 | Cold Runner"]]
+        C55ml_MP_Bottle_from_13_5g(["55ml MP Bottle from 13.5g"])
+  end
+    C13_5g_Preform & C18g_Preform_Component & C20g_Preform & C25g_Preform & C37g_Preform & C47g_Long_Preform & C48g_Preform_Preform & C60g_Preform & C67_5g_Preform_Component ==> SBM2 & SBM3 & SBM4 & SBM5 & SBM6
+    SBM2 --> SM1
+    SM1 --> C55ml_MP_Bottle_from_13_5g
+    SBM3 --> SM1
+    SM1 --> C55ml_MP_Bottle_from_13_5g
+    SBM4 --> SM1
+    SM1 --> C55ml_MP_Bottle_from_13_5g
+    SBM5 --> SM1
+    SM1 --> C55ml_MP_Bottle_from_13_5g
+    SBM6 --> SM1
+    SM1 --> C55ml_MP_Bottle_from_13_5g
+    SBMUnknown -.-> DI4 & DI7 & DI3 & SM8 & D20 & SM11 & EBM16 & D28 & DI28 & SM7 & SM4 & DI30 & SM9 & DI26 & SM5 & SM3 & DI8 & DI9 & EBM3 & DI29 & DI13 & DI5 & EBM11 & SM13 & EBM10 & EBM1 & SM12 & EBM15 & DI6 & EBM13a & SM17 & SM6 & DI2 & SM10 & EBM12 & EBM9 & EBM14 & SM16 & DI10 & DI1 & SM2
+    DI4 --> White_Septol_Cover
+    DI7 --> C60g_Bodyleen_Jars
+    DI3 --> TP_Transp_HDPE_AE
+    SM8 --> C500ml_White_R_F_from_37g
+    D20 --> C52ml_AE_White_Cap
+    SM11 --> C500ml_Septol_PET_from_47g
+    EBM16 --> C55ml_PET_TR_Miss_Paris
+    D28 --> TP_Transp_HDPE_AE
+    DI28 --> SCREW_CAP_SPOUT_30mm_RED_100g_RAMBO
+    SM7 --> C160ml_MP_Round_from_25g
+    SM4 --> C110ml_MP_Bottle_from_20g
+    DI30 --> SCREW_CAP_SPOUT_30mm_RED_100g_RAMBO
+    SM9 --> C500ml_Hand_Wash_from_37g
+    DI26 --> Stick_Fresh_Cover
+    SM5 --> C125ml_Septol_PET_from_20g
+    SM3 --> C100ml_Sanitizer_from_13_5g
+    DI8 --> C21mm_Plugs
+    DI9 --> C30mm_Screw_Cover_White_PP
+    EBM3 --> C125ml_White_PP_ROPP
+    DI29 --> Yellow_Voom_Cap
+    DI13 --> C63ml_AE_White_Cap
+    DI5 --> C28mm_White_Septol_Cover
+    EBM11 --> C125ml_White_PP_3CM
+    SM13 --> C750ml_PET_Room_Fresh_from_60g
+    EBM10 --> C750ml_White_PVC_RF
+    EBM1 --> C125ml_White_HDPE_Rambo
+    SM12 --> C500ml_Miss_Paris_PET_from_47g
+    EBM15 --> Septol_1L_PVC_TR
+    DI6 --> Red_Voom_Perforated
+    EBM13a --> C1LT_White_Jerry_Can
+    SM17 --> C250ml_TP_R_F_from_25g
+    SM6 --> C250ml_Septol_PET_from_25g
+    DI2 --> C52ml_AE_White_Cap
+    SM10 --> C450ml_Mr_Kleen_from_37g
+    EBM12 --> Septol_2L_PVC_TR
+    EBM9 --> C500g_White_HDPE_Voom
+    EBM14 --> C125ml_Yellow_HDPE_Supa_Oil
+    SM16 --> C250ml_TP_Biotol_from_25g
+    DI10 --> C53mm_Blue_Jar_Covers
+    DI1 --> SCREW_CAP_SPOUT_30mm_RED_100g_RAMBO
+    SM2 --> C80ml_Blue_Solo_from_13_5g
+ subgraph EBM_Stage["Extrusion Blow Moulding"]
+        BM1{{"BM1"}}
+        BM10{{"BM10"}}
+        BM11{{"BM11"}}
+        BM12{{"BM12"}}
+        BM13{{"BM13"}}
+        BM14{{"BM14"}}
+        BM2{{"BM2"}}
+        BM3{{"BM3"}}
+        BM4{{"BM4"}}
+        BM5{{"BM5"}}
+        BM6{{"BM6"}}
+        BM7{{"BM7"}}
+        BM8{{"BM8"}}
+        BM9{{"BM9"}}
+        BMUnknown{{"Unknown"}}
+        SM1[["Miss Paris 55 | mould 1/1 | cycle time 18.0s | (100% eff)"]]
+        SM2[["Blue Solo 80 | mould 1/1"]]
+        SM3[["100ml Sanitizer | mould 1/1"]]
+        SM4[["Miss Paris 110 | mould 1/1"]]
+        SM5[["Septol 125 | mould 1/1"]]
+        SM6[["Septol 250 | mould 1/1"]]
+        SM7[["Miss Paris 160 | mould 1/1"]]
+        SM8[["Room Fresh 500 | mould 1/1"]]
+        SM9[["Hand Wash 500 | mould 1/1"]]
+        SM10[["Mr.Kleen 450 | mould 1/1"]]
+        SM11[["Septol 500 | mould 1/1"]]
+        SM12[["Miss Paris 500 | mould 1/1"]]
+        SM13[["Room Fresh 750 | mould 1/1"]]
+        SM16[["Biotol 250ml | mould 1/1"]]
+        SM17[["Hand Wash  250ml | mould 1/1"]]
+        EBM1[["125ML Rambo Powder | mould 1/1 | cycle time 18.0s | (100% eff)"]]
+        EBM3[["Z-Germ ROPP | mould 1/1"]]
+        EBM9[["Voom Blow | mould 1/1 | cycle time 18.0s | (100% eff)"]]
+        EBM10[["Room Fresh Blow | mould 1/1 | cycle time 18.0s | (100% eff)"]]
+        EBM11[["Z-Germ 3cm | mould 1/1"]]
+        EBM15[["Septol 1L | mould 1/1 | cycle time 18.0s | (100% eff)"]]
+        EBM12[["Septol 2L | mould 1/1"]]
+        EBM13a[["Jerry Can 1LT | mould 1/1 | cycle time 18.0s | (100% eff)"]]
+        EBM14[["130ML Supa Oil | mould 1/1"]]
+        EBM16[["55ml Miss Paris | mould 1/1"]]
+        EBM12b[["Septol Blue 50ml | mould 1/1 | cycle time 18.0s | (100% eff)"]]
+        DI7[["Jar Container Nat | mould 1/1 | Hot Runner | cycle time 18.0s | (100% eff)"]]
+        DI1[["Spout Red Cover | mould 1/3 | Hot Runner | cycle time 18.0s | (100% eff)"]]
+        DI28[["Spout Red Cover | mould 2/3 | Hot Runner | cycle time 18.0s | (100% eff)"]]
+        DI30[["Spout Red Cover | mould 3/3 | Hot Runner | cycle time 18.0s | (100% eff)"]]
+        DI13[["Over Cap 63mm | mould 1/1 | Cold Runner | cycle time 18.0s | (100% eff)"]]
+        DI26[["Stick Fresh Cover (54mm) | mould 1/1 | Hot Runner | cycle time 18.0s | (100% eff)"]]
+        DI8[["Inner Plug Nat 21mm (Septol) | mould 1/1 | Cold Runner | cycle time 18.0s | (100% eff)"]]
+        DI3[["Tamper Proof Cap | mould 1/2 | Cold Runner | cycle time 18.0s | (100% eff)"]]
+        DI2[["Over Cap 52mm | mould 1/2 | Hot Runner | cycle time 18.0s | (100% eff)"]]
+        DI9[["Screw Cap 3cm | mould 1/1 | cycle time 18.0s | (100% eff)"]]
+        DI10[["Jar Cover Blue | mould 1/1"]]
+        D28[["Tamper Proof Cap | mould 2/2 | Cold Runner | cycle time 18.0s | (100% eff)"]]
+        D20[["Over Cap 52mm | mould 2/2 | Hot Runner | cycle time 18.0s | (100% eff)"]]
+        DI6[["Voom Cover Perforated | mould 1/1 | Cold Runner"]]
+        DI29[["Voom Cover | mould 1/1 | Cold Runner"]]
+        DI4[["Septol Cover w/ Ring | mould 1/1 | Cold Runner"]]
+        DI5[["Septol Cover no Ring | mould 1/1 | Cold Runner"]]
+        C125ml_White_HDPE_Rambo(["125ml White HDPE Rambo"])
+        C500g_White_HDPE_Voom(["500g White HDPE Voom"])
+        C750ml_White_PVC_RF(["750ml White PVC RF"])
+        Septol_1L_PVC_TR(["Septol 1L PVC TR"])
+        C1LT_White_Jerry_Can(["1LT White Jerry Can"])
+  end
+    BM1 --> EBM1
+    EBM1 --> C125ml_White_HDPE_Rambo
+    BM10 --> EBM10
+    EBM10 --> C750ml_White_PVC_RF
+    BM11 --> EBM1
+    EBM1 --> C125ml_White_HDPE_Rambo
+    BM12 --> EBM15
+    EBM15 --> Septol_1L_PVC_TR
+    BM13 --> EBM13a
+    EBM13a --> C1LT_White_Jerry_Can
+    BM13 -.-> EBM12b
+    BM14 --> EBM1
+    EBM1 --> C125ml_White_HDPE_Rambo
+    BM2 --> EBM1
+    EBM1 --> C125ml_White_HDPE_Rambo
+    BM3 --> EBM1
+    EBM1 --> C125ml_White_HDPE_Rambo
+    BM4 --> EBM1
+    EBM1 --> C125ml_White_HDPE_Rambo
+    BM5 --> EBM1
+    EBM1 --> C125ml_White_HDPE_Rambo
+    BM6 --> EBM1
+    EBM1 --> C125ml_White_HDPE_Rambo
+    BM7 --> EBM1
+    EBM1 --> C125ml_White_HDPE_Rambo
+    BM8 --> EBM1
+    EBM1 --> C125ml_White_HDPE_Rambo
+    BM9 --> EBM9
+    EBM9 --> C500g_White_HDPE_Voom
+    BMUnknown -.-> DI4 & DI7 & DI3 & SM8 & D20 & SM11 & EBM16 & D28 & DI28 & SM7 & SM4 & DI30 & SM9 & DI26 & SM5 & SM3 & DI8 & DI9 & EBM3 & DI29 & DI13 & DI5 & EBM11 & SM13 & SM1 & SM12 & DI6 & SM17 & SM6 & DI2 & SM10 & EBM12 & EBM14 & SM16 & DI10 & DI1 & SM2
+    DI4 --> White_Septol_Cover
+    DI7 --> C60g_Bodyleen_Jars
+    DI3 --> TP_Transp_HDPE_AE
+    SM8 --> C500ml_White_R_F_from_37g
+    D20 --> C52ml_AE_White_Cap
+    SM11 --> C500ml_Septol_PET_from_47g
+    EBM16 --> C55ml_PET_TR_Miss_Paris
+    D28 --> TP_Transp_HDPE_AE
+    DI28 --> SCREW_CAP_SPOUT_30mm_RED_100g_RAMBO
+    SM7 --> C160ml_MP_Round_from_25g
+    SM4 --> C110ml_MP_Bottle_from_20g
+    DI30 --> SCREW_CAP_SPOUT_30mm_RED_100g_RAMBO
+    SM9 --> C500ml_Hand_Wash_from_37g
+    DI26 --> Stick_Fresh_Cover
+    SM5 --> C125ml_Septol_PET_from_20g
+    SM3 --> C100ml_Sanitizer_from_13_5g
+    DI8 --> C21mm_Plugs
+    DI9 --> C30mm_Screw_Cover_White_PP
+    EBM3 --> C125ml_White_PP_ROPP
+    DI29 --> Yellow_Voom_Cap
+    DI13 --> C63ml_AE_White_Cap
+    DI5 --> C28mm_White_Septol_Cover
+    EBM11 --> C125ml_White_PP_3CM
+    SM13 --> C750ml_PET_Room_Fresh_from_60g
+    SM1 --> C55ml_MP_Bottle_from_13_5g
+    SM12 --> C500ml_Miss_Paris_PET_from_47g
+    DI6 --> Red_Voom_Perforated
+    SM17 --> C250ml_TP_R_F_from_25g
+    SM6 --> C250ml_Septol_PET_from_25g
+    DI2 --> C52ml_AE_White_Cap
+    SM10 --> C450ml_Mr_Kleen_from_37g
+    EBM12 --> Septol_2L_PVC_TR
+    EBM14 --> C125ml_Yellow_HDPE_Supa_Oil
+    SM16 --> C250ml_TP_Biotol_from_25g
+    DI10 --> C53mm_Blue_Jar_Covers
+    DI1 --> SCREW_CAP_SPOUT_30mm_RED_100g_RAMBO
+    SM2 --> C80ml_Blue_Solo_from_13_5g
+ subgraph Direct_Injection["Direct Injection"]
+        IM11{{"IM11"}}
+        IM12{{"IM12"}}
+        IM13{{"IM13"}}
+        IM2{{"IM2"}}
+        IM4{{"IM4"}}
+        IM5{{"IM5"}}
+        IM6{{"IM6"}}
+        IM7{{"IM7"}}
+        IM8{{"IM8"}}
+        IM9{{"IM9"}}
+        IMUnknown{{"Unknown"}}
+        SM1[["Miss Paris 55 | mould 1/1 | cycle time 18.0s | (100% eff)"]]
+        SM2[["Blue Solo 80 | mould 1/1"]]
+        SM3[["100ml Sanitizer | mould 1/1"]]
+        SM4[["Miss Paris 110 | mould 1/1"]]
+        SM5[["Septol 125 | mould 1/1"]]
+        SM6[["Septol 250 | mould 1/1"]]
+        SM7[["Miss Paris 160 | mould 1/1"]]
+        SM8[["Room Fresh 500 | mould 1/1"]]
+        SM9[["Hand Wash 500 | mould 1/1"]]
+        SM10[["Mr.Kleen 450 | mould 1/1"]]
+        SM11[["Septol 500 | mould 1/1"]]
+        SM12[["Miss Paris 500 | mould 1/1"]]
+        SM13[["Room Fresh 750 | mould 1/1"]]
+        SM16[["Biotol 250ml | mould 1/1"]]
+        SM17[["Hand Wash  250ml | mould 1/1"]]
+        EBM1[["125ML Rambo Powder | mould 1/1 | cycle time 18.0s | (100% eff)"]]
+        EBM3[["Z-Germ ROPP | mould 1/1"]]
+        EBM9[["Voom Blow | mould 1/1 | cycle time 18.0s | (100% eff)"]]
+        EBM10[["Room Fresh Blow | mould 1/1 | cycle time 18.0s | (100% eff)"]]
+        EBM11[["Z-Germ 3cm | mould 1/1"]]
+        EBM15[["Septol 1L | mould 1/1 | cycle time 18.0s | (100% eff)"]]
+        EBM12[["Septol 2L | mould 1/1"]]
+        EBM13a[["Jerry Can 1LT | mould 1/1 | cycle time 18.0s | (100% eff)"]]
+        EBM14[["130ML Supa Oil | mould 1/1"]]
+        EBM16[["55ml Miss Paris | mould 1/1"]]
+        DI7[["Jar Container Nat | mould 1/1 | Hot Runner | cycle time 18.0s | (100% eff)"]]
+        DI1[["Spout Red Cover | mould 1/3 | Hot Runner | cycle time 18.0s | (100% eff)"]]
+        DI28[["Spout Red Cover | mould 2/3 | Hot Runner | cycle time 18.0s | (100% eff)"]]
+        DI30[["Spout Red Cover | mould 3/3 | Hot Runner | cycle time 18.0s | (100% eff)"]]
+        DI13[["Over Cap 63mm | mould 1/1 | Cold Runner | cycle time 18.0s | (100% eff)"]]
+        DI26[["Stick Fresh Cover (54mm) | mould 1/1 | Hot Runner | cycle time 18.0s | (100% eff)"]]
+        DI8[["Inner Plug Nat 21mm (Septol) | mould 1/1 | Cold Runner | cycle time 18.0s | (100% eff)"]]
+        DI3[["Tamper Proof Cap | mould 1/2 | Cold Runner | cycle time 18.0s | (100% eff)"]]
+        DI2[["Over Cap 52mm | mould 1/2 | Hot Runner | cycle time 18.0s | (100% eff)"]]
+        DI9[["Screw Cap 3cm | mould 1/1 | cycle time 18.0s | (100% eff)"]]
+        DI10[["Jar Cover Blue | mould 1/1"]]
+        D28[["Tamper Proof Cap | mould 2/2 | Cold Runner | cycle time 18.0s | (100% eff)"]]
+        D20[["Over Cap 52mm | mould 2/2 | Hot Runner | cycle time 18.0s | (100% eff)"]]
+        DI12[["M.Paris Black Screw Cover | mould 1/1 | cycle time 18.0s | (100% eff)"]]
+        DI6[["Voom Cover Perforated | mould 1/1 | Cold Runner"]]
+        DI29[["Voom Cover | mould 1/1 | Cold Runner"]]
+        DI4[["Septol Cover w/ Ring | mould 1/1 | Cold Runner"]]
+        DI5[["Septol Cover no Ring | mould 1/1 | Cold Runner"]]
+        C60g_Bodyleen_Jars(["60g Bodyleen Jars"])
+        SCREW_CAP_SPOUT_30mm_RED_100g_RAMBO(["SCREW CAP/SPOUT 30mm RED 100g RAMBO"])
+        Stick_Fresh_Cover(["Stick Fresh Cover"])
+        C21mm_Plugs(["21mm Plugs"])
+        C30mm_Screw_Cover_White_PP(["30mm Screw Cover White PP"])
+        TP_Transp_HDPE_AE(["TP Transp. HDPE AE"])
+        C52ml_AE_White_Cap(["52ml AE White Cap"])
+        C63ml_AE_White_Cap(["63ml AE White Cap"])
+  end
+    IM11 --> DI2
+    DI2 --> C52ml_AE_White_Cap
+    IM11 -.-> D20
+    D20 --> C52ml_AE_White_Cap
+    IM12 --> D20
+    D20 --> C52ml_AE_White_Cap
+    IM12 -.-> DI2
+    DI2 --> C52ml_AE_White_Cap
+    IM13 --> D28
+    D28 --> TP_Transp_HDPE_AE
+    IM13 -.-> DI3 & DI12
+    DI3 --> TP_Transp_HDPE_AE
+    DI3 --> TP_Transp_HDPE_AE
+    IM2 --> DI7
+    DI7 --> C60g_Bodyleen_Jars
+    IM4 --> DI1
+    DI1 --> SCREW_CAP_SPOUT_30mm_RED_100g_RAMBO
+    IM4 -.-> DI28
+    DI28 --> SCREW_CAP_SPOUT_30mm_RED_100g_RAMBO
+    IM5 --> DI28
+    DI28 --> SCREW_CAP_SPOUT_30mm_RED_100g_RAMBO
+    IM5 -.-> DI1
+    DI1 --> SCREW_CAP_SPOUT_30mm_RED_100g_RAMBO
+    IM6 --> DI13
+    DI13 --> C63ml_AE_White_Cap
+    IM6 -.-> DI1
+    DI1 --> SCREW_CAP_SPOUT_30mm_RED_100g_RAMBO
+    IM7 --> DI30
+    DI30 --> SCREW_CAP_SPOUT_30mm_RED_100g_RAMBO
+    IM7 -.-> DI1
+    DI1 --> SCREW_CAP_SPOUT_30mm_RED_100g_RAMBO
+    IM8 --> DI26
+    DI26 --> Stick_Fresh_Cover
+    IM8 -.-> DI8
+    DI8 --> C21mm_Plugs
+    IM9 --> DI3
+    DI3 --> TP_Transp_HDPE_AE
+    IM9 -.-> DI9
+    DI9 --> C30mm_Screw_Cover_White_PP
+    IMUnknown -.-> DI4 & SM8 & SM11 & EBM16 & SM7 & SM4 & SM9 & SM5 & SM3 & EBM3 & DI29 & DI5 & EBM11 & SM13 & EBM10 & SM1 & EBM1 & SM12 & EBM15 & DI6 & EBM13a & SM17 & SM6 & SM10 & EBM12 & EBM9 & EBM14 & SM16 & DI10 & SM2
+    DI4 --> White_Septol_Cover
+    SM8 --> C500ml_White_R_F_from_37g
+    SM11 --> C500ml_Septol_PET_from_47g
+    EBM16 --> C55ml_PET_TR_Miss_Paris
+    SM7 --> C160ml_MP_Round_from_25g
+    SM4 --> C110ml_MP_Bottle_from_20g
+    SM9 --> C500ml_Hand_Wash_from_37g
+    SM5 --> C125ml_Septol_PET_from_20g
+    SM3 --> C100ml_Sanitizer_from_13_5g
+    EBM3 --> C125ml_White_PP_ROPP
+    DI29 --> Yellow_Voom_Cap
+    DI5 --> C28mm_White_Septol_Cover
+    EBM11 --> C125ml_White_PP_3CM
+    SM13 --> C750ml_PET_Room_Fresh_from_60g
+    EBM10 --> C750ml_White_PVC_RF
+    SM1 --> C55ml_MP_Bottle_from_13_5g
+    EBM1 --> C125ml_White_HDPE_Rambo
+    SM12 --> C500ml_Miss_Paris_PET_from_47g
+    EBM15 --> Septol_1L_PVC_TR
+    DI6 --> Red_Voom_Perforated
+    EBM13a --> C1LT_White_Jerry_Can
+    SM17 --> C250ml_TP_R_F_from_25g
+    SM6 --> C250ml_Septol_PET_from_25g
+    SM10 --> C450ml_Mr_Kleen_from_37g
+    EBM12 --> Septol_2L_PVC_TR
+    EBM9 --> C500g_White_HDPE_Voom
+    EBM14 --> C125ml_Yellow_HDPE_Supa_Oil
+    SM16 --> C250ml_TP_Biotol_from_25g
+    DI10 --> C53mm_Blue_Jar_Covers
+    SM2 --> C80ml_Blue_Solo_from_13_5g
+
+     BM1:::machine
+     BM10:::machine
+     BM11:::machine
+     BM12:::machine
+     BM13:::machine
+     BM14:::machine
+     BM2:::machine
+     BM3:::machine
+     BM4:::machine
+     BM5:::machine
+     BM6:::machine
+     BM7:::machine
+     BM8:::machine
+     BM9:::machine
+     BMUnknown:::machine
+     IM1:::machine
+     IM10:::machine
+     IM11:::machine
+     IM12:::machine
+     IM13:::machine
+     IM2:::machine
+     IM4:::machine
+     IM5:::machine
+     IM6:::machine
+     IM7:::machine
+     IM8:::machine
+     IM9:::machine
+     IMUnknown:::machine
+     SBM2:::machine
+     SBM3:::machine
+     SBM4:::machine
+     SBM5:::machine
+     SBM6:::machine
+     SBMUnknown:::machine
+     D20:::mould
+     D28:::mould
+     DI1:::mould
+     DI12:::mould
+     DI13:::mould
+     DI2:::mould
+     DI26:::mould
+     DI28:::mould
+     DI3:::mould
+     DI30:::mould
+     DI7:::mould
+     DI8:::mould
+     DI9:::mould
+     EBM1:::mould
+     EBM10:::mould
+     EBM12b:::mould
+     EBM13a:::mould
+     EBM15:::mould
+     EBM9:::mould
+     M13:::mould
+     M37:::mould
+     SM1:::mould
+     C13_5g_Preform:::preform
+     C37g_Preform:::preform
+     C125ml_White_HDPE_Rambo:::product
+     C1LT_White_Jerry_Can:::product
+     C21mm_Plugs:::product
+     C30mm_Screw_Cover_White_PP:::product
+     C500g_White_HDPE_Voom:::product
+     C52ml_AE_White_Cap:::product
+     C55ml_MP_Bottle_from_13_5g:::product
+     C60g_Bodyleen_Jars:::product
+     C63ml_AE_White_Cap:::product
+     C750ml_White_PVC_RF:::product
+     SCREW_CAP_SPOUT_30mm_RED_100g_RAMBO:::product
+     Septol_1L_PVC_TR:::product
+     Stick_Fresh_Cover:::product
+     TP_Transp_HDPE_AE:::product
+    classDef machine fill:#FF914D,stroke:#333,stroke-width:2px,color:#fff
+    classDef mould fill:#5271FF,stroke:#000,stroke-width:1.5px,color:#fff
+    classDef product fill:#00BF63,stroke:#1B5E20,stroke-width:2px,color:#fff
+    classDef preform fill:#FFDE59,stroke:#B8860B,stroke-width:1px,color:#000
+    classDef unused fill:#f5f5f5,stroke:#9e9e9e,stroke-dasharray: 5 5,color:#9e9e9e

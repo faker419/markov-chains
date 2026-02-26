@@ -1,0 +1,32 @@
+---
+alwaysApply: true
+---
+
+# Documentation and Edit Location Rule
+
+All documentation files, design documents, implementation guides, and any files created for documentation purposes MUST be placed in the `.cursor/` directory to prevent cluttering the project root.
+
+## Rules
+
+1. **Documentation Files**: All `.md`, `.mdx`, `.txt` documentation files should be in `.cursor/`
+2. **Design Documents**: Any design documents, specifications, or planning files go in `.cursor/`
+3. **Reference Files**: Reference implementations, examples, or handoff documents belong in `.cursor/`
+4. **Code Edits**: When making code changes, any accompanying documentation or notes should be placed in `.cursor/`
+5. **Root Directory**: Keep the root directory clean - only production code, configuration files, and essential project files (like `README.md`, `requirements.txt`, etc.) should be in the root
+
+## Examples
+
+✅ **Correct locations:**
+- `.cursor/IMPLEMENTATION_GUIDE.md`
+- `.cursor/DESIGN_DOC.md`
+- `.cursor/CHANGES.md`
+- `.cursor/models.py` (reference/design version)
+
+❌ **Incorrect locations:**
+- `IMPLEMENTATION_GUIDE.md` (root)
+- `docs/CHANGES.md` (unless `docs/` is the standard docs directory)
+- `DESIGN.md` (root)
+
+## Exception
+
+The main `README.md` file can remain in the root directory as it's a standard project file that users expect to find there.
